@@ -28,12 +28,14 @@ support_path = "Support"
 }.get(cookiecutter.python_version|py_tag, "") }}
 
 cleanup_paths = [
-    "Support/Python.xcframework/**/python*/config-*-darwin",
-    "Support/Python.xcframework/**/pkgconfig",
-    {% if not cookiecutter.allow_subprocesses -%}
+{%- if cookiecutter.use_framework %}
+    "Support/Python.xcframework/**/lib/pkgconfig",
+    "Support/Python.xcframework/**/lib/python*/config-*-darwin",
+    {%- if not cookiecutter.allow_subprocesses %}
     "Support/Python.xcframework/**/Python.framework/Versions/3.*/bin",
+    {%- endif %}
     "Support/Python.xcframework/**/Python.framework/Versions/3.*/Resources/Python.app",
-    {% endif -%}
+{%- endif %}
 ]
 
 icon.16 = "{{ cookiecutter.class_name }}/Assets.xcassets/{{ cookiecutter.formal_name }}.appiconset/icon-16.png"

@@ -33,8 +33,8 @@ cleanup_paths = [
     "Support/Python.xcframework/**/lib/python*/config-*-darwin",
     {%- if not cookiecutter.allow_subprocesses %}
     "Support/Python.xcframework/**/Python.framework/Versions/3.*/bin",
-    {%- endif %}
     "Support/Python.xcframework/**/Python.framework/Versions/3.*/Resources/Python.app",
+    {%- endif %}
 {%- endif %}
 ]
 
